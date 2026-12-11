@@ -1,50 +1,37 @@
-# dental-clinic-website
+# Consultório do Dr. Fernando Barros
 
-Site institucional de consultório odontológico em React, TypeScript e Tailwind, publicado na Vercel
+Vite, React, TypeScript e Tailwind. O site público tem início em `/` e um guia em `/como-chegar/`. O build grava HTML com conteúdo, links, metadados e JSON-LD nas duas rotas. O React hidrata as páginas para o menu móvel, cópia e compartilhamento.
 
-![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
+## Rodar e conferir
 
-## Sobre
+Use Node 22 LTS e npm. Para os testes de navegador, instale Google Chrome.
 
-Site institucional do consultório odontológico do Dr. Fernando Barros, em Belo Horizonte, desenvolvido por Lucas Alkmim. A página única tem as seções de apresentação, sobre o dentista, tratamentos, localização e contato, com metadados de SEO, `sitemap.xml` e `robots.txt`.
-
-## Demonstração
-
-Site no ar: <https://fernando-barros-odontologia.vercel.app/>
-
-## Tecnologias
-
-- React e TypeScript
-- Vite
-- Tailwind CSS
-- lucide-react (ícones)
-- Vercel Analytics
-
-## Como rodar
-
-### Pré-requisitos
-
-- Node.js e npm
-
-### Instalação
-
-```bash
-git clone https://github.com/LucasAlkmimBarros/dental-clinic-website.git
-cd dental-clinic-website
-npm install
-```
-
-### Execução
-
-```bash
+```sh
+npm ci
 npm run dev
 ```
 
-Para gerar a versão de produção: `npm run build`.
+Outra opção é conferir o resultado de produção localmente.
+
+```sh
+npm run lint
+npm run typecheck
+npm run build
+npm test
+npm run preview -- --port 4173
+```
+
+Abra [início](http://localhost:4173/) e [guia](http://localhost:4173/como-chegar/). Os testes usam somente os arquivos de dist com as requisições interceptadas. Não fazem contato externo. O teste de eventos inspeciona a fila do SDK da Vercel antes do envio. Contabilização depende do plano e da configuração do projeto.
+
+## Manutenção
+
+- `src/clinic.ts` concentra cadastro, destinos, coordenadas da ficha do Maps, metadados e dados estruturados. Ao alterar horários ou cadastro, revise também os textos visíveis, `public/entrada.svg`, links, testes, canonical, sitemap, robots e Perfil da Empresa. Preserve a verificação em `index.html`.
+- `src/App.tsx` contém as perguntas de clínica geral. Valide mudanças com o profissional. Não use títulos sem registro.
+- As fotos originais permanecem disponíveis. No layout use as versões WebP sem metadados, em duas larguras. As fontes vêm dos pacotes Fontsource. O desenho da entrada é uma referência visual e deve acompanhar mudanças de fachada.
+- `scripts/render.mjs` roda depois do Vite, sem servidor em produção. Configure build como `npm run build` e saída `dist`. O comando avulso `vite build` pula a geração estática.
+- `src/analytics.ts` ativa a medição só no domínio oficial em produção. Não acrescente URL livre, identificadores ou conteúdo de atendimento. O código aceita apenas duas combinações fixas de campanha e ignora origens de referência fora da lista permitida. O contexto de campanha vale apenas para a página de entrada.
+- As variantes descartáveis estão somente na branch local `codex/prototipo-jatoba`, em `/?variant=A`, B ou C, via `npm run dev`. A direção escolhida foi a abertura com o retrato.
 
 ## Licença
 
-Todos os direitos reservados. Os textos e as fotos pertencem ao consultório.
+Os textos e as fotos pertencem ao consultório. Dependências e fontes seguem suas respectivas licenças.
