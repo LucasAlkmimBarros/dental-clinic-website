@@ -23,8 +23,8 @@ export const destinations = {
 export const pages = [
   {
     path: '/',
-    title: 'Dentista no Vale do Jatobá, BH | Dr. Fernando Barros',
-    description: 'Consultório do Dr. Fernando Barros, cirurgião-dentista e clínico geral no Vale do Jatobá. Rua Lima Drumond, 13, Loja C, Belo Horizonte. Ligue ou peça um horário pelo WhatsApp.',
+    title: 'Dr. Fernando Barros | Dentista no Vale do Jatobá, Barreiro',
+    description: `Consultório do Dr. Fernando Barros no Vale do Jatobá, região do Barreiro, em Belo Horizonte. ${clinic.address}. Peça um horário por telefone ou WhatsApp.`,
   },
   {
     path: guide,

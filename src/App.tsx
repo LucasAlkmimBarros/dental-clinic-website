@@ -1,6 +1,5 @@
 import { useRef, useState } from 'react'
 import { ArrowUpRight, ArrowLeft, MapPin, Menu, Plus, X } from 'lucide-react'
-import { Branch } from './components/Branch'
 import { Guide, PhoneLink, Route, Visit, WhatsApp } from './components/Contact'
 import { clinic, guide } from './clinic'
 
@@ -41,14 +40,13 @@ function Header({ isGuide }: { isGuide: boolean }) {
 function Hero() {
   return <section className="hero"><div className="wrap intro">
     <div className="copy">
-      <p className="city"><MapPin size={20}/>Belo Horizonte, MG</p>
-      <h1>Dentista no<br/>Vale do Jatobá</h1>
-      <p className="lead">O Dr. Fernando Barros é clínico geral. Faz consultas de rotina, próteses removíveis e dentaduras.</p>
+      <p className="city"><MapPin size={20}/>Região do Barreiro, {clinic.city}</p>
+      <h1>Consultório do <br/>Dr. Fernando</h1>
+      <p className="lead">Dentista clínico geral no {clinic.district}. Consultas de rotina, restaurações, próteses removíveis e dentaduras.</p>
       <div className="actions"><WhatsApp/><Route/></div>
       <a className="quick" href={guide}>{clinic.address} <ArrowUpRight size={18}/></a>
     </div>
     <figure className="portrait">
-      <Branch/>
       <img className="doctor" src="/dr-fernando-900.webp" srcSet="/dr-fernando-480.webp 480w, /dr-fernando-900.webp 900w"
         sizes="(max-width: 720px) 73vw, (max-width: 1150px) 38vw, 438px"
         width="900" height="1200" alt="Dr. Fernando Barros de jaleco branco"/>
