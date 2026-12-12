@@ -15,6 +15,23 @@ try {
     const schema = JSON.parse(html.match(/application\/ld\+json">(.+?)<\/script>/)[1])
     assert.equal(schema['@type'], 'Dentist')
     assert.equal(schema.address.postalCode, '30668-320')
+    assert.equal(schema.address.streetAddress, 'Rua Lima Drumond, 13, Loja C – Vale do Jatobá')
+    assert.equal(schema.address.addressLocality, 'Belo Horizonte')
+    assert.match(html, /<title>[^<]*Vale do Jatobá[^<]*<\/title>/)
+    const description = html.match(/<meta name="description" content="([^"]+)"/)[1]
+    assert.match(description, /Vale do Jatobá/)
+    assert.match(description, /Santa Cecília/)
+    assert(html.includes(`<meta property="og:description" content="${description}"`))
+    const main = html.match(/<main\b.*?<\/main>/s)[0]
+    assert.match(main, /Santa Cecília/)
+    assert.doesNotMatch(main, /entrada\.svg|placa escura|porta de vidro/)
+    if (path === '/') {
+      assert.match(main, /Conjunto Jatobá/)
+    } else {
+      assert.match(main, /Av\. Senador Levindo Coelho/)
+      assert.match(main, /mapa-loja-c\.svg/)
+      assert(main.includes('https://www.openstreetmap.org/copyright'))
+    }
     const p = await browser.newPage()
     p.on('pageerror', err => errors.push(err.message))
     p.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()) })
@@ -63,8 +80,10 @@ try {
         Object.defineProperty(navigator, 'share', {value: async data => { window.shared = data }})
       })
       await p.getByText('Copiar endereço').click()
-      assert.match(await p.evaluate(() => window.copied), /Lima Drumond, 13, Loja C.*30668-320/)
+      const address = 'Rua Lima Drumond, 13, Loja C – Vale do Jatobá, Belo Horizonte – MG, 30668-320'
+      assert.equal(await p.evaluate(() => window.copied), address)
       await p.getByText('Compartilhar').click()
+      assert.equal(await p.evaluate(() => window.shared.text), address)
       assert.equal(await p.evaluate(() => window.shared.url), origin + path)
     }
     // Bloquear a ação padrão depois que o listener do documento recebeu o clique.

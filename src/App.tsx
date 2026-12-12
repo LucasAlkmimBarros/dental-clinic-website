@@ -82,10 +82,10 @@ function About() {
       sizes="(max-width: 720px) 92vw, (max-width: 1150px) 45vw, 550px"
       width="1100" height="825" alt="Sala de atendimento do Dr. Fernando com cadeira odontológica e cadeiras ao lado" loading="lazy"/>
     <div><h2>O consultório</h2>
-      <p>Na Loja C da Rua Lima Drumond, quem atende é o {clinic.name}. Sua inscrição como cirurgião-dentista no CRO de Minas Gerais é de 13 de agosto de 1985.</p>
+      <p>O {clinic.name} atende no {clinic.district}, perto de Santa Cecília e do Conjunto Jatobá. Sua inscrição como cirurgião-dentista no CRO de Minas Gerais é de 13 de agosto de 1985.</p>
       <a className="inline" href="https://cro-mg.implanta.net.br/servicosonline/Publico/ConsultaInscritos/">Consultar registro 11812 no CRO-MG <ArrowUpRight size={18}/></a>
       <h3>Vai marcar para alguém da família?</h3>
-      <p>Peça um horário por telefone ou WhatsApp. Depois de confirmar o dia e a hora com a recepção, envie o guia com a entrada da Loja C e a rota.</p>
+      <p>Peça um horário por telefone ou WhatsApp. Depois de confirmar o dia e a hora com a recepção, compartilhe o guia com o mapa e o endereço da Loja C.</p>
       <a className="inline" href={guide}>Ver guia de chegada <ArrowUpRight size={18}/></a>
     </div>
   </section>

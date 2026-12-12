@@ -86,14 +86,13 @@ nav a, .menu, .back, .inline, .quick, .sharing button { min-height: 46px; align-
   padding: 21px 26px 16px; background: #fff; border-radius: 14px; box-shadow: 0 6px 28px #183b3812;
 }
 .portrait small { margin-top: 5px; }
-.visit, .info, .entrance-link, .contact, .footnote { display: flex; }
+.visit, .info, .contact, .footnote { display: flex; }
 .visit { padding-block: 40px; align-items: center; }
 .info { gap: 16px; }
-.info svg { width: 28px; height: 28px; color: var(--green); margin-top: 2px; }
+.info > svg { width: 28px; height: 28px; color: var(--green); margin-top: 2px; }
 .info p { font-size: 1.075rem; }
-.entrance-link { align-items: center; gap: 16px; font-size: 1.07rem; font-weight: 650; line-height: 1.4; }
-.entrance-link svg { display: inline; }
-.entrance-link img { width: clamp(88px, 10vw, 150px); }
+.guide-link h2 { color: var(--green); text-decoration: underline; text-underline-offset: 4px; }
+.guide-link h2 svg { display: inline; }
 .treatments { background: #f7f8f5; }
 .columns, .arrival { display: grid; align-items: start; padding-block: 92px; grid-template-columns: 35% 56%; }
 summary { display: flex; justify-content: space-between; align-items: center; gap: 18px; cursor: pointer; }
@@ -124,8 +123,11 @@ footer .whatsapp { color: var(--ink); background: #cdebe0; }
 .arrival address { font-size: 1.26rem; margin: 24px 0; }
 .arrival .directions { background: var(--ink); color: white; }
 .arrival { grid-template-rows: auto auto; align-items: end; }
-.arrival figure { grid-area: 1 / 2 / 3 / 3; align-self: center; background: #ffffffad; padding: 28px 42px; border-radius: 20px; }
-.arrival figcaption { margin-block: 12px; }
+.arrival figure { grid-area: 1 / 2 / 3 / 3; align-self: center; }
+.arrival figure img { width: 100%; height: auto; border-radius: 18px; }
+.arrival figcaption small { text-align: right; font-size: .875rem; margin-top: 6px; }
+.arrival figcaption a { text-decoration: underline; text-underline-offset: 3px; }
+.arrival figcaption p { margin-top: 12px; }
 .sharing { display: flex; gap: 0 24px; flex-wrap: wrap; margin-top: 12px; }
 .sharing p { flex-basis: 100%; }
 .arrival .info { align-self: start; margin-top: 24px; border-top: 1px solid var(--line); padding-top: 26px; }
@@ -134,7 +136,7 @@ footer .whatsapp { color: var(--ink); background: #cdebe0; }
   .phone:hover, .directions:hover { color: white; background: var(--ink); border-color: var(--ink); }
   .whatsapp:hover, .arrival .directions:hover { color: white; background: #064a3c; }
   footer .phone:hover, footer .whatsapp:hover { background: white; color: var(--ink); }
-  nav a:hover, .entrance-link:hover, summary:hover { text-decoration: underline; text-underline-offset: 5px; }
+  nav a:hover, .guide-link:hover h2, summary:hover { text-decoration: underline; text-underline-offset: 5px; }
   .inline:hover, .sharing button:hover { color: var(--ink); }
 }
 @media(max-width:1150px) {
@@ -145,7 +147,6 @@ footer .whatsapp { color: var(--ink); background: #cdebe0; }
   .copy { max-width: 56%; }
   .button, .phone { font-size: 1rem; padding-inline: 17px; }
   .contact { display: grid; }
-  .entrance-link img { width: 92px; }
   .visit .info { gap: 10px; }
   .visit .info p { font-size: 1rem; }
 }
@@ -159,12 +160,9 @@ footer .whatsapp { color: var(--ink); background: #cdebe0; }
   .portrait figcaption { font-size: 1.35rem; left: -6%; padding: 15px 18px 12px; }
   .portrait small { font-size: .87rem; }
   .visit { flex-wrap: wrap; gap: 25px; }
-  .entrance-link { border-top: 1px solid var(--line); width: 100%; padding-top: 16px; }
-  .entrance-link br { display: none; }
-  .entrance-link svg { display: none; }
+  .guide-link { border-top: 1px solid var(--line); width: 100%; padding-top: 16px; }
   .actions { gap: 10px; }
   .footnote { flex-wrap: wrap; }
-  .arrival figure { padding: 22px; }
   .columns, .arrival { padding-block: 62px; }
 }
 @media(max-width:760px) {
@@ -195,9 +193,8 @@ footer .whatsapp { color: var(--ink); background: #cdebe0; }
   .footnote { display: grid; }
   .arrival { padding-top: 30px; }
   .arrival address { margin-block: 14px 22px; font-size: 1.125rem; }
-  .arrival figure { grid-area: auto; padding: 14px 19px; }
+  .arrival figure { grid-area: auto; }
   .arrival .info { margin-top: 0; padding-top: 0; border: none; }
-  .arrival figure img { max-height: 188px; width: 100%; }
   .sharing { gap: 0 16px; }
   .sharing button { font-size: 1rem; gap: 5px; }
 }

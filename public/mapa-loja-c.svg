@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 330">
+  <title>Rua Lima Drumond, 13, Loja C, perto da Avenida Senador Levindo Coelho</title>
+  <desc>Mapa simplificado. Ruas © OpenStreetMap, dados sob ODbL, https://www.openstreetmap.org/copyright</desc>
+  <rect width="510" height="330" fill="#d5e7de"/>
+  <path fill="#bfdcd0" d="M135 27 509 49 519 147 314 158 163 172Z"/>
+  <g fill="none" stroke="#fafbf7" stroke-width="16">
+    <path d="M-30 107 145 77 M135 27 509 49 550 45 M263-30 272 35 M500-30 519 147 M170 293-14 306 M196 317 539 287"/>
+    <path stroke-width="51" d="M114-30 136 78 154 173 193 350"/>
+    <path stroke-width="42" d="M163 172 314 158 519 147"/>
+  </g>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#113e43">
+    <text transform="translate(146 165) rotate(78)" font-weight="600" font-size="21">Av. Senador Levindo Coelho</text>
+    <text transform="translate(355 164) rotate(-4)" font-weight="600" font-size="24">Rua Lima Drumond</text>
+    <path fill="#076950" stroke="#fff" stroke-width="3" d="M215 152C207 141 187 124 187 104a28 28 0 1 1 56 0c0 20-20 37-28 48Z"/>
+    <circle cx="215" cy="104" r="10" fill="#fff"/>
+    <text x="340" y="114" font-weight="bold" font-size="29">13 · Loja C</text>
+  </g>
+</svg>

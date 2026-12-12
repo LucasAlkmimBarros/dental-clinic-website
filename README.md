@@ -25,9 +25,10 @@ Abra [início](http://localhost:4173/) e [guia](http://localhost:4173/como-chega
 
 ## Manutenção
 
-- `src/clinic.ts` concentra cadastro, destinos, coordenadas da ficha do Maps, metadados e dados estruturados. Ao alterar horários ou cadastro, revise também os textos visíveis, `public/entrada.svg`, links, testes, canonical, sitemap, robots e Perfil da Empresa. Preserve a verificação em `index.html`.
+- `src/clinic.ts` concentra cadastro, destinos, coordenadas da ficha do Maps, metadados e dados estruturados. Ao alterar horários ou cadastro, revise também os textos visíveis, `public/mapa-loja-c.svg`, links, testes, canonical, sitemap, robots e Perfil da Empresa. Preserve a verificação em `index.html`.
 - `src/App.tsx` contém as perguntas de clínica geral. Valide mudanças com o profissional. Não use títulos sem registro.
-- As fotos originais permanecem disponíveis. No layout use as versões WebP sem metadados, em duas larguras. As fontes vêm dos pacotes Fontsource. O desenho da entrada é uma referência visual e deve acompanhar mudanças de fachada.
+- As fotos originais permanecem disponíveis. No layout use as versões WebP sem metadados, em duas larguras. As fontes vêm dos pacotes Fontsource. Use apenas fotos atuais da fachada após a reforma.
+- O mapa simplificado do guia usa o ponto do consultório e o traçado de ruas do [OpenStreetMap](https://www.openstreetmap.org/way/171847498). Mantenha o [crédito e a licença](https://www.openstreetmap.org/copyright) visíveis. O [CEP 30668-320](https://viacep.com.br/ws/30668320/json/) também traz Santa Cecília. A referência a bairros próximos não altera o endereço do Perfil.
 - `scripts/render.mjs` roda depois do Vite, sem servidor em produção. Configure build como `npm run build` e saída `dist`. O comando avulso `vite build` pula a geração estática.
 - `src/analytics.ts` ativa a medição só no domínio oficial em produção. Não acrescente URL livre, identificadores ou conteúdo de atendimento. O código aceita apenas duas combinações fixas de campanha e ignora origens de referência fora da lista permitida. O contexto de campanha vale apenas para a página de entrada.
 - As variantes descartáveis estão somente na branch local `codex/prototipo-jatoba`, em `/?variant=A`, B ou C, via `npm run dev`. A direção escolhida foi a abertura com o retrato.

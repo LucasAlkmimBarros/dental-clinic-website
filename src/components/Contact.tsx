@@ -31,8 +31,10 @@ export function Visit() {
     <div className="info"><MapPin/><div><h2>Endereço</h2>
       <p>{clinic.address}<br/>Vale do Jatobá, Belo Horizonte</p></div></div>
     <Hours/>
-    <a href={guide} className="entrance-link"><img width="140" height="102" src="/entrada.svg" alt=""/>
-      <span>Ver a entrada <br/>do consultório <ArrowUpRight size={19}/></span></a>
+    <a href={guide} className="info guide-link"><Share2/><div>
+      <h2>Guia de chegada <ArrowUpRight size={19}/></h2>
+      <p>Ver mapa e compartilhar endereço</p>
+    </div></a>
   </section>
 }
 
@@ -76,8 +78,12 @@ export function Guide() {
         <ShareAddress/>
       </div>
       <figure>
-        <img src="/entrada.svg" width="510" height="370" alt="Ilustração da Loja C, com a placa do dentista acima da porta de vidro"/>
-        <figcaption>Procure a placa escura com o nome <strong>Dr. Fernando Barros</strong> e o telefone <strong>3387-0033</strong> acima da porta de vidro.</figcaption>
+        <img src="/mapa-loja-c.svg" width="510" height="330" alt="Mapa da Loja C no número 13 da Rua Lima Drumond, próximo à Avenida Senador Levindo Coelho"/>
+        <figcaption>
+          <small>Mapa simplificado · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></small>
+          <p>A <strong>Loja C</strong> fica no início da Rua Lima Drumond, perto da esquina com a <strong>Av. Senador Levindo Coelho</strong>.</p>
+          <p>Ao buscar pelo CEP, o bairro também pode aparecer como “Santa Cecília Vale do Jatobá”.</p>
+        </figcaption>
       </figure>
       <Hours/>
     </div>

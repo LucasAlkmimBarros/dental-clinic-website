@@ -24,12 +24,12 @@ export const pages = [
   {
     path: '/',
     title: 'Dr. Fernando Barros | Dentista no Vale do Jatobá, Barreiro',
-    description: `Consultório do Dr. Fernando Barros no Vale do Jatobá, região do Barreiro, em Belo Horizonte. ${clinic.address}. Peça um horário por telefone ou WhatsApp.`,
+    description: `Dentista no ${clinic.district}, perto de Santa Cecília. O Dr. Fernando atende na região do Barreiro, em ${clinic.city}. Peça um horário por telefone ou WhatsApp.`,
   },
   {
     path: guide,
     title: 'Como chegar à Loja C | Dr. Fernando Barros, Vale do Jatobá',
-    description: `${fullAddress}. Veja a entrada, copie o endereço ou abra a rota no Google Maps. Telefone ${clinic.displayPhone}.`,
+    description: `${clinic.address}, ${clinic.district}, ${clinic.city}. Veja o mapa da esquina com a Av. Senador Levindo Coelho, perto de Santa Cecília.`,
   },
 ]
 
