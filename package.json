@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc -p tsconfig.app.json && tsc -p tsconfig.node.json",
-    "test": "node scripts/test.mjs"
+    "test": "node scripts/test.mjs && node scripts/test-routes.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",

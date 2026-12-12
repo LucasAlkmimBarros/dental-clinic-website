@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { ArrowUpRight, ArrowLeft, MapPin, Menu, Plus, X } from 'lucide-react'
 import { Guide, PhoneLink, Route, Visit, WhatsApp } from './components/Contact'
-import { clinic, guide } from './clinic'
+import { clinic, guide, interiors } from './clinic'
 
 function Header({ isGuide }: { isGuide: boolean }) {
   const [expanded, setExpanded] = useState(false)
@@ -76,16 +76,30 @@ function Treatments() {
   </section>
 }
 
+function InteriorPhotos() {
+  const [photo, setPhoto] = useState(interiors[0])
+  return <div className="interiors">
+    <img src={`/${photo.id}-1100.webp`} srcSet={`/${photo.id}-600.webp 600w, /${photo.id}-1100.webp 1100w`}
+      sizes="(max-width: 760px) 89vw, (max-width: 1150px) 43vw, 555px"
+      width="1100" height="825" alt={photo.alt} loading="lazy"/>
+    <div className="photo-options" role="group" aria-label="Fotos do consultório">
+      {interiors.map(item => <button key={item.id} aria-label={item.label}
+        aria-pressed={photo.id === item.id} onClick={() => setPhoto(item)}>
+        <img src={`/${item.id}-240.webp`} width="240" height="180" alt="" loading="lazy"/>
+      </button>)}
+      <span aria-live="polite">{photo.label}</span>
+    </div>
+  </div>
+}
+
 function About() {
   return <section className="wrap columns about" id="sobre">
-    <img src="/consultorio-1100.webp" srcSet="/consultorio-600.webp 600w, /consultorio-1100.webp 1100w"
-      sizes="(max-width: 720px) 92vw, (max-width: 1150px) 45vw, 550px"
-      width="1100" height="825" alt="Sala de atendimento do Dr. Fernando com cadeira odontológica e cadeiras ao lado" loading="lazy"/>
+    <InteriorPhotos/>
     <div><h2>O consultório</h2>
       <p>O {clinic.name} atende no {clinic.district}, perto de Santa Cecília e do Conjunto Jatobá. Sua inscrição como cirurgião-dentista no CRO de Minas Gerais é de 13 de agosto de 1985.</p>
       <a className="inline" href="https://cro-mg.implanta.net.br/servicosonline/Publico/ConsultaInscritos/">Consultar registro 11812 no CRO-MG <ArrowUpRight size={18}/></a>
       <h3>Vai marcar para alguém da família?</h3>
-      <p>Peça um horário por telefone ou WhatsApp. Depois de confirmar o dia e a hora com a recepção, compartilhe o guia com o mapa e o endereço da Loja C.</p>
+      <p>Peça um horário por telefone ou WhatsApp. Depois de confirmar o dia e a hora com a recepção, compartilhe o guia com a foto da entrada e a rota até a Loja C.</p>
       <a className="inline" href={guide}>Ver guia de chegada <ArrowUpRight size={18}/></a>
     </div>
   </section>

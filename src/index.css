@@ -38,8 +38,8 @@ h3, .info h2 { font: inherit; letter-spacing: normal; font-size: 1.25rem; font-w
 small { font: 480 .975rem/1.5 DM, sans-serif; letter-spacing: 0; display: block; color: var(--text); }
 :focus-visible { outline: 3px solid #be5400; outline-offset: 4px; box-shadow: 0 0 0 5px white; }
 :target { scroll-margin-top: 20px; }
-.skip { position: fixed; z-index: 8; left: 8px; top: -100px; background: white; padding: 12px; }
-.skip:focus { top: 10px; }
+.skip { position: fixed; z-index: 8; left: 8px; top: 10px; background: white; padding: 12px; }
+.skip:not(:focus) { clip-path: inset(50%); }
 .mast, nav, .brand, .actions, .phone, .button, .city, .inline, .back, .quick, .sharing button {
   display: flex; align-items: center; gap: 10px;
 }
@@ -104,9 +104,14 @@ details[open] summary svg { transform: rotate(45deg); }
 .treatments details p { max-width: 54ch; }
 .treatments details a { margin-bottom: 16px; }
 .inline, .sharing button, .quick { width: fit-content; color: var(--green); font-size: 1.02rem; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
-.about, .arrival { grid-template-columns: 47% 46%; align-items: center; }
+.about, .arrival, .corner .columns { grid-template-columns: 47% 46%; align-items: center; }
 .about h3 { margin: 22px 0 6px; }
-.about img { border-radius: 18px; }
+.interiors > img { width: 100%; border-radius: 18px; }
+.photo-options { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+.photo-options button { width: clamp(55px, 6vw, 82px); min-height: 44px; padding: 3px; border: 2px solid transparent; border-radius: 11px; flex-shrink: 0; }
+.photo-options button[aria-pressed=true] { border-color: var(--green); }
+.photo-options img { width: 100%; border-radius: 6px; }
+.photo-options span { font-size: 1rem; font-weight: 550; line-height: 1.35; color: var(--text); }
 footer { background: var(--ink); color: white; }
 footer p { color: #e2f3ee; }
 .contact { align-items: center; padding-block: 64px; gap: 20px; }
@@ -122,12 +127,15 @@ footer .whatsapp { color: var(--ink); background: #cdebe0; }
 .arrival h1 { font-size: clamp(3rem, 5.4vw, 5rem); margin-top: 0; }
 .arrival address { font-size: 1.26rem; margin: 24px 0; }
 .arrival .directions { background: var(--ink); color: white; }
-.arrival { grid-template-rows: auto auto; align-items: end; }
-.arrival figure { grid-area: 1 / 2 / 3 / 3; align-self: center; }
-.arrival figure img { width: 100%; height: auto; border-radius: 18px; }
-.arrival figcaption small { text-align: right; font-size: .875rem; margin-top: 6px; }
-.arrival figcaption a { text-decoration: underline; text-underline-offset: 3px; }
-.arrival figcaption p { margin-top: 12px; }
+.arrival { grid-template-rows: auto auto; align-items: end; padding-block: clamp(44px, 4vw, 70px); }
+.storefront { grid-area: 1 / 2 / 3 / 3; align-self: center; justify-self: center; width: min(100%, 480px); }
+.guide figure img { width: 100%; height: auto; border-radius: 18px; }
+.storefront img { aspect-ratio: 1; object-fit: cover; }
+.storefront figcaption { margin-top: 12px; font-size: 1.06rem; text-wrap: pretty; }
+.corner { background: white; }
+.corner p + p { margin-top: 16px; }
+.corner figcaption small { text-align: right; font-size: .875rem; margin-top: 6px; }
+.corner figcaption a { text-decoration: underline; text-underline-offset: 3px; }
 .sharing { display: flex; gap: 0 24px; flex-wrap: wrap; margin-top: 12px; }
 .sharing p { flex-basis: 100%; }
 .arrival .info { align-self: start; margin-top: 24px; border-top: 1px solid var(--line); padding-top: 26px; }
@@ -187,13 +195,15 @@ footer .whatsapp { color: var(--ink); background: #cdebe0; }
   .portrait figcaption { bottom: 4%; left: -13%; }
   .visit { display: grid; padding-block: 32px; }
   .visit .info { gap: 16px; }
-  .columns, .arrival { grid-template-columns: 100%; gap: 26px; padding-block: 46px; }
+  .columns, .arrival, .corner .columns { grid-template-columns: 100%; gap: 26px; padding-block: 46px; }
+  .photo-options { gap: 6px; }
+  .photo-options span { font-size: .97rem; }
   .treatments summary { font-size: 1.125rem; padding-block: 18px; }
   .contact { padding-block: 42px; }
   .footnote { display: grid; }
   .arrival { padding-top: 30px; }
   .arrival address { margin-block: 14px 22px; font-size: 1.125rem; }
-  .arrival figure { grid-area: auto; }
+  .storefront { grid-area: auto; }
   .arrival .info { margin-top: 0; padding-top: 0; border: none; }
   .sharing { gap: 0 16px; }
   .sharing button { font-size: 1rem; gap: 5px; }
@@ -205,6 +215,8 @@ footer .whatsapp { color: var(--ink); background: #cdebe0; }
   .quick { justify-content: center; width: 100%; margin-top: 2px; }
 }
 @media(max-width:379px) {
+  .photo-options { flex-wrap: wrap; }
+  .photo-options span { flex-basis: 100%; }
   .mast .phone b { position: absolute; clip-path: inset(50%); }
   .mast .phone { min-width: 44px; }
   .mast .brand img { width: 27px; }

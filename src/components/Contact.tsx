@@ -33,7 +33,7 @@ export function Visit() {
     <Hours/>
     <a href={guide} className="info guide-link"><Share2/><div>
       <h2>Guia de chegada <ArrowUpRight size={19}/></h2>
-      <p>Ver mapa e compartilhar endereço</p>
+      <p>Ver a entrada e compartilhar a rota</p>
     </div></a>
   </section>
 }
@@ -77,15 +77,26 @@ export function Guide() {
         <div className="actions"><Route/><PhoneLink/></div>
         <ShareAddress/>
       </div>
-      <figure>
-        <img src="/mapa-loja-c.svg" width="510" height="330" alt="Mapa da Loja C no número 13 da Rua Lima Drumond, próximo à Avenida Senador Levindo Coelho"/>
-        <figcaption>
-          <small>Mapa simplificado · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></small>
-          <p>A <strong>Loja C</strong> fica no início da Rua Lima Drumond, perto da esquina com a <strong>Av. Senador Levindo Coelho</strong>.</p>
-          <p>Ao buscar pelo CEP, o bairro também pode aparecer como “Santa Cecília Vale do Jatobá”.</p>
-        </figcaption>
+      <figure className="storefront">
+        <img src="/fachada-960.webp" srcSet="/fachada-560.webp 560w, /fachada-960.webp 960w"
+          sizes="(max-width: 760px) 89vw, (max-width: 1150px) 42vw, 480px"
+          width="960" height="1200" alt="Entrada da Loja C com placa verde do Dr. Fernando Barros e parede verde-clara"/>
+        <figcaption>Procure a placa verde com o nome <strong>Dr. Fernando Barros</strong>.</figcaption>
       </figure>
       <Hours/>
     </div>
+    <section className="corner">
+      <div className="wrap columns">
+        <div>
+          <h2>Na Rua Lima Drumond</h2>
+          <p>A <strong>Loja C</strong> fica no número 13, perto da esquina com a <strong>Av. Senador Levindo Coelho</strong>.</p>
+          <p>Ao buscar pelo CEP, o bairro também pode aparecer como “Santa Cecília Vale do Jatobá”.</p>
+        </div>
+        <figure>
+          <img src="/mapa-loja-c.svg" width="510" height="330" alt="Mapa da Loja C no início da Rua Lima Drumond, próximo à Avenida Senador Levindo Coelho"/>
+          <figcaption><small>Mapa simplificado · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></small></figcaption>
+        </figure>
+      </div>
+    </section>
   </main>
 }
